@@ -6,51 +6,48 @@ def get_reply(user_input: str) -> str:
     text = user_input.strip().lower()
 
     if not text:
-        return "JARVIS: Konjam pesunga all[...]"
+        return "JARVIS: Konjam pesunga alladhu command type pannunga."
 
     if any(word in text for word in ["hi", "hello", "hey", "vanakkam"]):
         return random.choice([
-            "JARVIS: Vanakkam! Naan ready-[...]",
-            "JARVIS: Hey! Ungalukku enna h[...]"
+            "JARVIS: Vanakkam! Naan ready-aa irukken. Enna help venum?",
+            "JARVIS: Hey! Ungalukku enna help pannanum?",
         ])
 
     if "time" in text or "neram" in text:
-        now = datetime.datetime.now().strf[...]
+        now = datetime.datetime.now().strftime("%I:%M %p")
         return f"JARVIS: Ippo time {now}."
 
     if "date" in text or "thedi" in text:
-        today = datetime.datetime.now().st[...]
+        today = datetime.datetime.now().strftime("%A, %d %B %Y")
         return f"JARVIS: Innaikku {today}."
 
-    if "who are you" in text or "yaaru" in text or "jarvis" in text:
-        return "JARVIS: Naan ungal persona[...]"
+    if "who are you" in text or "neenga yaaru" in text or "jarvis" == text:
+        return "JARVIS: Naan ungal personal AI assistant—JARVIS."
 
     if "help" in text:
         return (
             "JARVIS Commands:\n"
-            "  - 'time' / 'neram'   -> Curr[...] rent time kaattum\n"
-            "  - 'date' / 'thedi'   -> Inna[...] aikku date kaattum\n"
-            "  - 'hello'            -> Gree[...] eting\n"
-            "  - 'exit' / 'bye'     -> Veli[...] iyera"
+            "  - 'time' / 'neram'  -> Current time kaattum\n"
+            "  - 'date' / 'thedi'  -> Innaikku date kaattum\n"
+            "  - 'hello'           -> Greeting\n"
+            "  - 'exit' / 'bye'    -> Veliyera"
         )
 
-    return f"JARVIS: Neenga '{user_input}' nu sonneenga. Adhukku naan innum upgrade p[...]de pannala-'help' nu type panni paakkunga!"
+    return f"JARVIS: Neenga '{user_input}' nu sonneenga. Adhukku naan innum upgrade pannala—'help' nu type panni paakkunga!"
 
 
 def main():
+    print("=== JARVIS Started (Type 'exit' to quit) ===")
     while True:
         try:
-            user_input = input("You: ")
-        except (EOFError, KeyboardInterrup[...]):
-            print("\nJARVIS: Goodbye!")
+            user_input = input("\nYou: ")
+        except (EOFError, KeyboardInterrupt):
+            print("\nJARVIS: Bye! Take care.")
             break
 
-        if not user_input.strip():
-            print("JARVIS: Say something!")
-            continue
-
-        if user_input.str[...].lower() in {"exit", "quit"}:
-            print("JARVIS: See you!")
+        if user_input.strip().lower() in ["exit", "quit", "bye"]:
+            print("JARVIS: Saridhaan, bye! Eppothum venumna koopdunga.")
             break
 
         print(get_reply(user_input))
